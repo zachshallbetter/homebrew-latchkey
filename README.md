@@ -4,7 +4,29 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-`tap_migrations.json` sends Homebrew there: `brew upgrade` moves `latchkey` to `snackstudio/tap/pistachio` and `latchkey-cli` to `snackstudio/tap/pistachio-cli`. To install fresh:
+`tap_migrations.json` sends Homebrew there: `latchkey` moves to `snackstudio/tap/pistachio` and `latchkey-cli` to `snackstudio/tap/pistachio-cli`.
+
+## Moving an existing install
+
+Homebrew 7 doesn't finish the move by itself, because it won't tap `snackstudio/tap` for you. `brew update` prints the commands to run instead. For the app they are:
+
+```bash
+brew tap snackstudio/tap
+brew trust snackstudio/tap/pistachio
+brew migrate latchkey
+```
+
+Then upgrade by the full name; plain `brew upgrade` doesn't find it:
+
+```bash
+brew upgrade --cask snackstudio/tap/pistachio
+```
+
+For the command-line formula, run the commands `brew update` prints for `latchkey-cli`. If Pistachio was running during the upgrade, quit it from the menu bar and open it again, so the copy from the removed `Latchkey.app` stops answering commands.
+
+## Installing
+
+To install fresh:
 
 ```bash
 brew install --cask snackstudio/tap/pistachio
